@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zain Super Mart — Dahranwala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --gold: #C9973A;
+    --gold-light: #E8C068;
+    --gold-pale: #FDF3DC;
+    --blue: #1A5276;
+    --blue-mid: #2471A3;
+    --blue-light: #D6EAF8;
+    --white: #FAFAF7;
+    --ink: #1A1A1A;
+    --muted: #6B6B6B;
+    --border: #E8E0D0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,250,247,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 38px; height: 38px;
+    background: var(--blue);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--gold-light);
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1.1;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: white !important;
+    padding: 9px 20px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+  }
+
+  .nav-cta:hover { background: var(--blue) !important; color: white !important; }
+
+  .hamburger {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    font-size: 22px; color: var(--ink);
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 68px; left: 0; width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 5vw 30px;
+    z-index: 99;
+    flex-direction: column; gap: 18px;
+  }
+
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { text-decoration: none; font-size: 16px; font-weight: 500; color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    padding-top: 68px;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 80px 5vw 80px 7vw;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 2px;
+    width: fit-content;
+    margin-bottom: 28px;
+  }
+
+  .hero-badge i { font-size: 10px; }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 82px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-subtitle-block {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-subtitle-block .line {
+    width: 40px; height: 2px; background: var(--gold);
+  }
+
+  .hero-tagline {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 400px;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex; gap: 32px;
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 3px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--blue) 0%, #0D3349 100%);
+    z-index: 0;
+  }
+
+  .hero-right::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9973A' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    z-index: 1;
+  }
+
+  .hero-img-grid {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+    gap: 3px;
+    padding: 60px 40px 60px 20px;
+  }
+
+  .hero-img-grid img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    opacity: 0.92;
+    transition: opacity 0.3s;
+  }
+
+  .hero-img-grid img:hover { opacity: 1; }
+
+  .hero-img-grid .main-img {
+    grid-column: 1 / 3;
+    height: 200px;
+  }
+
+  .hero-float-card {
+    position: absolute;
+    bottom: 80px; left: -24px;
+    z-index: 3;
+    background: white;
+    border-radius: 8px;
+    padding: 14px 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 12px;
+    min-width: 180px;
+  }
+
+  .float-icon {
+    width: 38px; height: 38px;
+    background: var(--gold-pale);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 16px;
+  }
+
+  .float-text { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .float-sub { font-size: 11px; color: var(--muted); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 90px 5vw; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--white); }
+
+  .cat-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 52px;
+    flex-wrap: wrap; gap: 20px;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .cat-card {
+    position: relative;
+    padding: 28px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    cursor: default;
+    transition: all 0.25s;
+    background: white;
+    overflow: hidden;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .cat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); border-color: var(--gold-light); }
+  .cat-card:hover::before { transform: scaleX(1); }
+
+  .cat-icon {
+    width: 54px; height: 54px;
+    background: var(--gold-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 22px;
+    color: var(--gold);
+    transition: background 0.25s;
+  }
+
+  .cat-card:hover .cat-icon { background: var(--gold); color: white; }
+
+  .cat-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .cat-count {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--blue);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about .section-label { color: var(--gold-light); }
+  .about .section-label::before { background: var(--gold-light); }
+  .about .section-title { color: white; }
+  .about .section-sub { color: rgba(255,255,255,0.65); max-width: 440px; }
+
+  .about-features {
+    display: flex; flex-direction: column; gap: 22px;
+    margin-top: 40px;
+  }
+
+  .feat-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+
+  .feat-icon {
+    width: 42px; height: 42px; min-width: 42px;
+    background: rgba(201,151,58,0.15);
+    border: 1px solid rgba(201,151,58,0.3);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-light);
+    font-size: 16px;
+  }
+
+  .feat-text h4 { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  .feat-text p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  .about-right { position: relative; }
+
+  .about-img-stack {
+    position: relative;
+    height: 480px;
+  }
+
+  .about-img-stack img {
+    position: absolute;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .about-img-stack .img-back {
+    width: 75%; height: 75%;
+    top: 0; right: 0;
+    opacity: 0.7;
+  }
+
+  .about-img-stack .img-front {
+    width: 65%; height: 65%;
+    bottom: 0; left: 0;
+    border: 4px solid var(--blue);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .about-tag {
+    position: absolute;
+    top: 36%; right: -20px;
+    background: var(--gold);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    z-index: 2;
+  }
+
+  /* ── HIGHLIGHTS ── */
+  .highlights { background: var(--gold-pale); }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 52px;
+  }
+
+  .hi-card {
+    background: white;
+    border-radius: 8px;
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hi-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+  }
+
+  .hi-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+    opacity: 0.4;
+  }
+
+  .hi-title { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+  .hi-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: white; }
+
+  .reviews-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .reviews-header .section-label { justify-content: center; }
+  .reviews-header .section-label::before { display: none; }
+  .reviews-header .section-label::after {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--gold);
+  }
+
+  .stars-display {
+    display: flex; align-items: center; gap: 6px;
+    justify-content: center;
+    margin-top: 14px;
+  }
+
+  .stars-display i { color: var(--gold); font-size: 18px; }
+  .stars-display span { font-size: 14px; color: var(--muted); margin-left: 4px; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .review-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    position: relative;
+  }
+
+  .review-card::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    color: var(--gold-light);
+    position: absolute;
+    top: 10px; right: 20px;
+    line-height: 1;
+  }
+
+  .review-stars { margin-bottom: 14px; }
+  .review-stars i { color: var(--gold); font-size: 13px; }
+
+  .review-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .review-author { display: flex; align-items: center; gap: 12px; }
+
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: var(--gold-light);
+  }
+
+  .author-name { font-size: 14px; font-weight: 600; }
+  .author-loc { font-size: 12px; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--ink);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact .section-label { color: var(--gold-light); }
+  .contact .section-label::before { background: var(--gold-light); }
+  .contact .section-title { color: white; }
+
+  .contact-info { margin-top: 36px; display: flex; flex-direction: column; gap: 24px; }
+
+  .info-row {
+    display: flex; gap: 16px; align-items: center;
+  }
+
+  .info-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: rgba(201,151,58,0.12);
+    border: 1px solid rgba(201,151,58,0.2);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-light);
+    font-size: 16px;
+  }
+
+  .info-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 2px; }
+  .info-value { font-size: 15px; font-weight: 500; color: white; }
+  .info-value a { color: white; text-decoration: none; }
+  .info-value a:hover { color: var(--gold-light); }
+
+  .contact-map {
+    border-radius: 10px;
+    overflow: hidden;
+    height: 340px;
+    border: 2px solid rgba(255,255,255,0.08);
+  }
+
+  .contact-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(30%) contrast(1.1); }
+
+  .social-row {
+    display: flex; gap: 12px;
+    margin-top: 32px;
+  }
+
+  .social-btn {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.2s;
+  }
+
+  .social-btn:hover { background: var(--gold); border-color: var(--gold); color: white; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0D0D;
+    color: rgba(255,255,255,0.5);
+    padding: 28px 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 14px;
+  }
+
+  .footer-brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .footer-mark {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--gold-light);
+    font-size: 18px;
+  }
+
+  .footer-name { font-size: 14px; font-weight: 600; color: white; }
+  .footer-copy { font-size: 12px; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 320px; }
+    .hero-img-grid { padding: 20px; }
+    .hero-img-grid .main-img { height: 120px; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .about-img-stack { height: 280px; }
+    .highlights-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; gap: 40px; }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .hero-left { padding: 60px 5vw; }
+    .hero-stats { gap: 20px; }
+  }
+
+  @media (max-width: 580px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 60px 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">Z</div>
+    <div class="nav-logo-text">
+      Zain Super Mart
+      <span>Dahranwala</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Visit Us</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <i class="fa fa-bars"></i>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#categories" onclick="toggleMenu()">Products</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Visit Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-badge reveal">
+      <i class="fa fa-store"></i>
+      Fortabbas Road, Dahranwala
+    </div>
+
+    <h1 class="hero-title reveal">
+      <em>Zain</em><br>Super Mart
+    </h1>
+
+    <div class="hero-subtitle-block reveal">
+      <div class="line"></div>
+      <p class="hero-tagline">Your neighbourhood grocery store</p>
+    </div>
+
+    <p class="hero-desc reveal">
+      Fresh groceries, household essentials, beverages, and daily needs — all under one roof. Trusted by the families of Dahranwala for quality and value.
+    </p>
+
+    <div class="hero-actions reveal">
+      <a href="tel:03280546133" class="btn-primary">
+        <i class="fa fa-phone"></i> Call Now
+      </a>
+      <a href="#categories" class="btn-outline">
+        <i class="fa fa-list"></i> Browse Products
+      </a>
+    </div>
+
+    <div class="hero-stats reveal">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Open</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Days a Week</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <img class="main-img" src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&q=80" alt="Supermart shelves">
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80" alt="Grocery aisle">
+      <img src="https://images.unsplash.com/photo-1588964895597-cfactor-store?w=400&q=80" alt="Fresh products" onerror="this.src='https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=400&q=80'">
+    </div>
+    <div class="hero-float-card">
+      <div class="float-icon"><i class="fa fa-star"></i></div>
+      <div>
+        <div class="float-text">Highly Rated</div>
+        <div class="float-sub">Trusted by locals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="cat-header">
+    <div>
+      <div class="section-label">What We Stock</div>
+      <h2 class="section-title">Product Categories</h2>
+      <p class="section-sub">Everything you need for daily life, available fresh and at fair prices.</p>
+    </div>
+  </div>
+
+  <div class="cat-grid">
+    <div class="cat-card reveal">
+      <div class="cat-icon"><i class="fa fa-bread-slice"></i></div>
+      <div class="cat-name">Bakery & Bread</div>
+      <div class="cat-count">Fresh daily</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon"><i class="fa fa-bottle-water"></i></div>
+      <div class="cat-name">Beverages</div>
+      <div class="cat-count">Cold & packaged</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon"><i class="fa fa-bowl-rice"></i></div>
+      <div class="cat-name">Rice & Grains</div>
+      <div class="cat-count">Bulk & packed</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon"><i class="fa fa-jar"></i></div>
+      <div class="cat-name">Cooking Essentials</div>
+      <div class="cat-count">Oils, spices & more</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon"><i class="fa fa-soap"></i></div>
+      <div class="cat-name">Household</div>
+      <div class="cat-count">Cleaning & hygiene</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon"><i class="fa fa-candy-cane"></i></div>
+      <div class="cat-name">Snacks & Sweets</div>
+      <div class="cat-count">Biscuits & confections</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon"><i class="fa fa-egg"></i></div>
+      <div class="cat-name">Dairy & Eggs</div>
+      <div class="cat-count">Farm fresh</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon"><i class="fa fa-box"></i></div>
+      <div class="cat-name">Packed Foods</div>
+      <div class="cat-count">Ready to cook</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="section-label reveal">Our Story</div>
+    <h2 class="section-title reveal">A Mart You Can<br>Count On</h2>
+    <p class="section-sub reveal">Zain Super Mart has been serving the Dahranwala community with honest prices, quality products, and friendly service. We believe every household deserves a reliable local store.</p>
+
+    <div class="about-features reveal">
+      <div class="feat-item">
+        <div class="feat-icon"><i class="fa fa-check-circle"></i></div>
+        <div class="feat-text">
+          <h4>Quality Assured</h4>
+          <p>We stock only trusted brands and check freshness daily.</p>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon"><i class="fa fa-tags"></i></div>
+        <div class="feat-text">
+          <h4>Fair Pricing</h4>
+          <p>Competitive prices on everything — no hidden markups.</p>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon"><i class="fa fa-clock"></i></div>
+        <div class="feat-text">
+          <h4>Open Every Day</h4>
+          <p>We're open 7 days a week to serve you whenever you need.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right reveal">
+    <div class="about-img-stack">
+      <img class="img-back" src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&q=80" alt="Store interior">
+      <img class="img-front" src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=500&q=80" alt="Shop shelves">
+      <div class="about-tag">Est. Dahranwala</div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights">
+  <div style="text-align:center; margin-bottom: 0;">
+    <div class="section-label" style="justify-content:center;">Why Choose Us</div>
+    <h2 class="section-title">The Zain Difference</h2>
+  </div>
+  <div class="highlights-grid">
+    <div class="hi-card reveal">
+      <div class="hi-num">01</div>
+      <div class="hi-title">Fully Stocked Shelves</div>
+      <div class="hi-desc">From cooking staples to cleaning supplies, we carry 500+ products so your trip is never wasted.</div>
+    </div>
+    <div class="hi-card reveal">
+      <div class="hi-num">02</div>
+      <div class="hi-title">Local & Trusted</div>
+      <div class="hi-desc">We know our customers by name. Rooted in Dahranwala, serving local families for years.</div>
+    </div>
+    <div class="hi-card reveal">
+      <div class="hi-num">03</div>
+      <div class="hi-title">Convenient Location</div>
+      <div class="hi-desc">Easy to find on Fortabbas Road — right in the heart of the community with ample space.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">What People Say</h2>
+    <div class="stars-display">
+      <i class="fas fa-star"></i><i class="fas fa-star"></i>
+      <i class="fas fa-star"></i><i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+      <span>4.8 out of 5 — Highly recommended</span>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="review-text">Bht acha store hai. Sab cheez milti hai yahan pe aur prices bhi fair hain. Mera ghar ka weekly samaan yahan se hi aata hai.</p>
+      <div class="review-author">
+        <div class="author-avatar">AK</div>
+        <div>
+          <div class="author-name">Ahmed Khan</div>
+          <div class="author-loc">Dahranwala</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="review-text">Great variety of products. The owner is very helpful and the place is always clean and well-organized. Highly recommended for local residents.</p>
+      <div class="review-author">
+        <div class="author-avatar">SR</div>
+        <div>
+          <div class="author-name">Sana Riaz</div>
+          <div class="author-loc">Fortabbas Road</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+      </div>
+      <p class="review-text">Beverages section is very well stocked. Cold drinks, juices, water — sab kuch fresh milta hai. Convenient location bhi hai.</p>
+      <div class="review-author">
+        <div class="author-avatar">MB</div>
+        <div>
+          <div class="author-name">Muhammad Bilal</div>
+          <div class="author-loc">Dahranwala</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <div class="section-label reveal">Find Us</div>
+    <h2 class="section-title reveal">Visit the Store</h2>
+
+    <div class="contact-info reveal">
+      <div class="info-row">
+        <div class="info-icon"><i class="fa fa-map-marker-alt"></i></div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-value">Fortabbas Road, Dahranwala</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon"><i class="fa fa-phone"></i></div>
+        <div>
+          <div class="info-label">Phone</div>
+          <div class="info-value"><a href="tel:03280546133">0328-0546133</a></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon"><i class="fa fa-clock"></i></div>
+        <div>
+          <div class="info-label">Hours</div>
+          <div class="info-value">Open Daily — Morning to Night</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-row reveal">
+      <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" class="social-btn" title="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="contact-map">
+      <iframe
+        src="https://maps.google.com/maps?q=Dahranwala,+Pakistan&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        allowfullscreen
+        title="Zain Super Mart Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-mark">Z</div>
+    <div class="footer-name">Zain Super Mart</div>
+  </div>
+  <div class="footer-copy">© 2025 Zain Super Mart — Fortabbas Road, Dahranwala</div>
+  <div style="font-size:12px;">
+    <a href="tel:03280546133" style="color: var(--gold-light); text-decoration:none;">0328-0546133</a>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Close mobile menu on outside click
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('mobileMenu');
+    const hamburger = document.querySelector('.hamburger');
+    if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
